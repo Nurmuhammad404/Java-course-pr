@@ -1,0 +1,23 @@
+id;name;brand;color;gender;material;price;quantity;type;size
+C001;Classic Polo;Lacoste;White;Men;Cotton;89.90;12;Polo;M
+C002;Slim Fit Jeans;Levis;Blue;Women;Denim;59.00;3;Jeans;S
+C003;Logo Hoodie;Nike;Black;Unisex;Cotton;64.50;0;Hoodie;L
+C004;Essential T-Shirt;Adidas;Black;Men;Cotton;24.99;40;T-Shirt;L
+C005;Essential T-Shirt;Adidas;White;Men;Cotton;24.99;35;T-Shirt;M
+C006;Running Shorts;Nike;Grey;Men;Polyester;34.00;18;Shorts;XL
+C007;Pleated Skirt;Zara;Red;Women;Polyester;45.50;7;Skirt;S
+C008;Summer Dress;Zara;Yellow;Women;Linen;69.90;9;Dress;M
+C009;Puffer Jacket;The North Face;Black;Men;Nylon;199.00;4;Jacket;L
+C010;Puffer Jacket;The North Face;Navy;Women;Nylon;189.00;2;Jacket;S
+C011;Wool Sweater;Uniqlo;Grey;Unisex;Wool;49.90;15;Sweater;M
+C012;Straight Jeans;Levis;Black;Men;Denim;79.00;11;Jeans;XL
+C013;Kids Hoodie;Puma;Green;Kids;Cotton;29.99;22;Hoodie;XS
+C014;Kids Joggers;Puma;Blue;Kids;Cotton;27.50;1;Joggers;XS
+C015;Yoga Leggings;Nike;Black;Women;Elastane;54.00;20;Leggings;M
+C016;Yoga Leggings;Nike;Purple;Women;Elastane;54.00;0;Leggings;S
+C017;Oxford Shirt;Tommy Hilfiger;Light Blue;Men;Cotton;84.95;6;Shirt;L
+C018;Cargo Pants;Carhartt;Olive;Men;Canvas;110.00;5;Pants;L
+C019;Rain Coat;Columbia;Yellow;Unisex;Nylon;129.00;8;Coat;XXL
+C020;Silk Blouse;Massimo Dutti;Cream;Women;Silk;95.00;3;Blouse;M
+C021;Zip Fleece;Columbia;Green;Men;Fleece;74.00;14;Fleece;M
+C022;Polo Shirt;Ralph Lauren;Navy;Men;Cotton;99.00;10;Polo;XL

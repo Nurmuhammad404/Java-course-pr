@@ -1,0 +1,17 @@
+id;name;brand;color;gender;material;price;quantity;type;size
+F001;Air Max 90;Nike;White;Men;Leather;129.99;8;Sneakers;42
+F002;Winter Boots;Timberland;Brown;Women;Leather;159.00;5;Boots;38
+F003;Stan Smith;Adidas;White;Unisex;Leather;99.95;16;Sneakers;40
+F004;Ultraboost;Adidas;Black;Men;Knit;179.00;7;Running;44
+F005;Court Vision;Nike;White;Women;Synthetic;74.99;12;Sneakers;37
+F006;Classic Slip-On;Vans;Black;Unisex;Canvas;64.00;25;Slip-On;41
+F007;Chuck Taylor;Converse;Red;Unisex;Canvas;69.00;18;Sneakers;39
+F008;Hiking Boots;Salomon;Grey;Men;Gore-Tex;189.00;3;Boots;45
+F009;Leather Loafers;Clarks;Brown;Men;Leather;120.00;6;Loafers;43
+F010;Ballet Flats;Aldo;Beige;Women;Suede;55.00;9;Flats;36
+F011;Kids Runner;Puma;Blue;Kids;Mesh;45.00;14;Running;30
+F012;Kids Sandals;Crocs;Pink;Kids;Rubber;29.99;0;Sandals;28
+F013;Beach Sandals;Havaianas;Black;Unisex;Rubber;24.50;30;Sandals;41
+F014;Trail Runner;Salomon;Orange;Women;Mesh;139.00;4;Running;38
+F015;Dress Shoes;Clarks;Black;Men;Leather;135.00;2;Oxford;42
+F016;Pegasus 40;Nike;Blue;Men;Mesh;134.99;11;Running;46
