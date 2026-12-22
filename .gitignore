@@ -1,0 +1,11 @@
+# Build output
+out/
+*.class
+
+# Runtime logs
+logs/
+
+# IDE / OS
+.idea/workspace.xml
+.idea/shelf/
+.DS_Store
