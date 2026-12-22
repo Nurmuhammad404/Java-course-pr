@@ -10,9 +10,9 @@ Developer: Nurmuhammad
 | 2 | Analysis (MVP / additional / advanced functionality) | 2026-12-22 | 2026-12-22 | See "Analysis" below |
 | 3 | Use cases | 2026-12-22 | 2026-12-22 | See "Use cases" below |
 | 4 | Search for solutions (architecture) | 2026-12-22 | 2026-12-22 | Layered architecture: View -> Controller -> Service -> DAO |
-| 5 | Software development | 2026-12-22 | in progress | Entities, DAO, service, controller, view, startup, tests |
-| 6 | Development completion | | | |
-| 7 | Presentation | | | |
+| 5 | Software development | 2026-12-22 | 2026-12-22 | Entities, DAO, service, controller, view, startup layer and 225 unit tests, each layer in its own commit |
+| 6 | Development completion | 2026-12-22 | 2026-12-22 | Use cases checked, see "Final check" below |
+| 7 | Presentation | | | To do: demo to the instructor |
 
 ## Analysis
 
@@ -57,3 +57,31 @@ brand, colour, gender, material, price and quantity in stock. Clothes also have 
 
 `View -> Controller -> Service -> DAO -> CSV files`. Every layer talks only to the layer below it,
 through an interface obtained from a factory. Details are in `README.md`.
+
+## Final check
+
+| Planned | Status | Comment |
+|---------|--------|---------|
+| Banner with name, version, date, developer, then the menu | Done | `ConsoleView.start()`, data from `app.properties` |
+| Read inventory from CSV text files | Done | `data/clothing.csv`, `data/footwear.csv` |
+| Search by several parameters | Done | 11 parameters, all combined with AND |
+| Result list with details, or "No products found." | Done | table with price, quantity and total value |
+| List everything in a chosen order | Done | `list sort=... order=...` |
+| Errors handled with clear messages | Done | wrong command, wrong value, missing file, missing settings |
+| Exit command | Done | `exit` (and end of input) |
+| Additional: ranges, `stats`, log file | Done | |
+| Advanced: add/change/remove products, JSON, batch mode | Not done | outside the scope of the first version |
+
+Basic functionality: 100 %, additional: 100 %, advanced: 0 % (planned for the future).
+
+### Demonstration scenario
+
+1. Start the program: banner and menu.
+2. `find brand=Nike price=50-150` - search with two parameters.
+3. `find name="slim fit"` - quoted value.
+4. `find brand=Nobody` - nothing found.
+5. `list sort=price order=desc` - the whole list sorted.
+6. `find quantity=-3 sort=quantity` - low stock.
+7. `stats` - totals per category.
+8. `find price=abc` and `foo` - errors, the program keeps running.
+9. `exit`.
