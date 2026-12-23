@@ -6,6 +6,7 @@ import com.warehouse.criteria.SortField;
 import com.warehouse.criteria.SortOrder;
 import com.warehouse.entity.Category;
 import com.warehouse.entity.Gender;
+import com.warehouse.i18n.Text;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -76,7 +77,7 @@ final class SearchQueryParser {
                             + allowedNames());
                 }
             } catch (IllegalArgumentException e) {
-                throw new CommandException("Invalid value for '" + key + "': " + e.getMessage());
+                throw new CommandException(Text.INVALID_VALUE.get(key, value, e.getMessage()));
             }
         }
         return new SearchQuery(criteria, field, order);

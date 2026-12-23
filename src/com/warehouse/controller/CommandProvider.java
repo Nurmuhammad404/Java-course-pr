@@ -17,6 +17,10 @@ final class CommandProvider {
         register(new FindCommand());
         register(new ListCommand());
         register(new StatsCommand());
+        register(new SignUpCommand());
+        register(new SignInCommand());
+        register(new ProfileCommand());
+        register(new SignOutCommand());
         register(new HelpCommand(this::getCommands));
         register(new ExitCommand());
     }

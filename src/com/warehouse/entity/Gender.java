@@ -6,23 +6,7 @@ import java.util.Arrays;
  * The group of customers a product is made for.
  */
 public enum Gender {
-    MEN("Men"),
-    WOMEN("Women"),
-    KIDS("Kids"),
-    UNISEX("Unisex");
-
-    private final String label;
-
-    Gender(String label) {
-        this.label = label;
-    }
-
-    /**
-     * @return a readable name, e.g. {@code "Men"}
-     */
-    public String getLabel() {
-        return label;
-    }
+    MEN, WOMEN, KIDS, UNISEX;
 
     /**
      * Finds a gender by its name, ignoring case and surrounding spaces.

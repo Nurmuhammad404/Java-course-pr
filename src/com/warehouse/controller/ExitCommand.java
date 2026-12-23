@@ -1,5 +1,7 @@
 package com.warehouse.controller;
 
+import com.warehouse.i18n.Text;
+
 /**
  * {@code exit}: asks the application to stop.
  */
@@ -23,6 +25,6 @@ final class ExitCommand implements Command {
     @Override
     public Response execute(CommandLine line) throws CommandException {
         requireNoOptions(line);
-        return Response.goodbye("Goodbye!");
+        return Response.goodbye(Text.GOODBYE.get());
     }
 }

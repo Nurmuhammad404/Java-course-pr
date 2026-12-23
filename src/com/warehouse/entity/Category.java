@@ -6,22 +6,13 @@ import java.util.Arrays;
  * Product category. Every category is stored in its own data file.
  */
 public enum Category {
-    CLOTHING("Clothing", "clothes"),
-    FOOTWEAR("Footwear", "shoes");
+    CLOTHING("clothes"),
+    FOOTWEAR("shoes");
 
-    private final String label;
     private final String alias;
 
-    Category(String label, String alias) {
-        this.label = label;
+    Category(String alias) {
         this.alias = alias;
-    }
-
-    /**
-     * @return a readable name, e.g. {@code "Clothing"}
-     */
-    public String getLabel() {
-        return label;
     }
 
     /**

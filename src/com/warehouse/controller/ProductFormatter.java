@@ -1,9 +1,13 @@
 package com.warehouse.controller;
 
+import com.warehouse.entity.Category;
+import com.warehouse.entity.Gender;
 import com.warehouse.entity.Product;
+import com.warehouse.i18n.Text;
 import com.warehouse.service.InventorySummary;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -13,13 +17,9 @@ import java.util.Map;
  */
 final class ProductFormatter {
 
-    private static final TextTable PRODUCT_TABLE = new TextTable(
-            new String[]{"ID", "Category", "Name", "Brand", "Type", "Color", "Gender", "Size", "Price", "Qty", "Total"},
-            new boolean[]{false, false, false, false, false, false, false, false, true, true, true});
-
-    private static final TextTable SUMMARY_TABLE = new TextTable(
-            new String[]{"Category", "Products", "Units", "Value"},
-            new boolean[]{false, true, true, true});
+    private static final boolean[] PRODUCT_ALIGNMENT =
+            {false, false, false, false, false, false, false, false, true, true, true};
+    private static final boolean[] SUMMARY_ALIGNMENT = {false, true, true, true};
 
     private ProductFormatter() {
     }
@@ -31,7 +31,7 @@ final class ProductFormatter {
      */
     static String formatProducts(List<Product> products) {
         if (products.isEmpty()) {
-            return "No products found.";
+            return Text.NOT_FOUND.get();
         }
         List<String[]> rows = new ArrayList<>();
         int units = 0;
@@ -39,12 +39,12 @@ final class ProductFormatter {
         for (Product product : products) {
             rows.add(new String[]{
                     product.getId(),
-                    product.getCategory().getLabel(),
+                    label(product.getCategory()),
                     product.getName(),
                     product.getBrand(),
                     product.getType(),
                     product.getColor(),
-                    product.getGender().getLabel(),
+                    label(product.getGender()),
                     product.getSizeLabel(),
                     money(product.getPrice()),
                     String.valueOf(product.getQuantity()),
@@ -52,9 +52,10 @@ final class ProductFormatter {
             units += product.getQuantity();
             value += product.getTotalValue();
         }
-        return PRODUCT_TABLE.render(rows)
-                + "Found " + products.size() + " product(s), " + units + " item(s) in stock, total value "
-                + money(value);
+        String[] headers = headers(Text.ID, Text.CATEGORY, Text.NAME, Text.BRAND, Text.TYPE, Text.COLOR, Text.GENDER,
+                Text.SIZE, Text.PRICE, Text.QUANTITY, Text.TOTAL);
+        return new TextTable(headers, PRODUCT_ALIGNMENT).render(rows)
+                + Text.FOUND.get(products.size(), units, money(value));
     }
 
     /**
@@ -66,16 +67,17 @@ final class ProductFormatter {
         summary.byCategory().entrySet().stream()
                 .sorted(Map.Entry.comparingByKey())
                 .forEach(entry -> rows.add(new String[]{
-                        entry.getKey().getLabel(),
+                        label(entry.getKey()),
                         String.valueOf(entry.getValue().products()),
                         String.valueOf(entry.getValue().units()),
                         money(entry.getValue().value())}));
         rows.add(new String[]{
-                "Total",
+                Text.TOTAL.get(),
                 String.valueOf(summary.totalProducts()),
                 String.valueOf(summary.totalUnits()),
                 money(summary.totalValue())});
-        return SUMMARY_TABLE.render(rows).stripTrailing();
+        return new TextTable(headers(Text.CATEGORY, Text.PRODUCT_COUNT, Text.UNITS, Text.VALUE), SUMMARY_ALIGNMENT)
+                .render(rows).stripTrailing();
     }
 
     /**
@@ -84,5 +86,25 @@ final class ProductFormatter {
      */
     static String money(double amount) {
         return String.format(Locale.US, "%.2f", amount);
+    }
+
+    private static String[] headers(Text... texts) {
+        return Arrays.stream(texts).map(Text::get).toArray(String[]::new);
+    }
+
+    private static String label(Category category) {
+        return switch (category) {
+            case CLOTHING -> Text.CLOTHING.get();
+            case FOOTWEAR -> Text.SHOES.get();
+        };
+    }
+
+    private static String label(Gender gender) {
+        return switch (gender) {
+            case MEN -> Text.MEN.get();
+            case WOMEN -> Text.WOMEN.get();
+            case KIDS -> Text.KIDS.get();
+            case UNISEX -> Text.UNISEX.get();
+        };
     }
 }
