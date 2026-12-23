@@ -3,11 +3,12 @@ package com.warehouse.dao;
 import com.warehouse.util.Holder;
 
 /**
- * Gives the upper layers the one shared {@link ProductDao}. The startup layer sets it up once.
+ * Gives the upper layers the shared {@link ProductDao} and {@link UserDao}. The startup layer sets them up once.
  */
 public final class DaoFactory {
 
     private static final Holder<ProductDao> HOLDER = new Holder<>("ProductDao");
+    private static final Holder<UserDao> USER_HOLDER = new Holder<>("UserDao");
 
     private DaoFactory() {
     }
@@ -28,9 +29,25 @@ public final class DaoFactory {
     }
 
     /**
-     * Removes the shared DAO. Meant for tests.
+     * @param dao the implementation to share; can be set only once
+     */
+    public static void initUserDao(UserDao dao) {
+        USER_HOLDER.init(dao);
+    }
+
+    /**
+     * @return the shared UserDao
+     * @throws IllegalStateException if it was not set up
+     */
+    public static UserDao getUserDao() {
+        return USER_HOLDER.get();
+    }
+
+    /**
+     * Removes the shared objects. Meant for tests.
      */
     public static void reset() {
         HOLDER.reset();
+        USER_HOLDER.reset();
     }
 }

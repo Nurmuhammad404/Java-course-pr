@@ -5,6 +5,9 @@ out/
 # Runtime logs
 logs/
 
+# Registered users (personal data)
+data/users.csv
+
 # IDE / OS
 .idea/workspace.xml
 .idea/shelf/
