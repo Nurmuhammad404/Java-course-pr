@@ -37,10 +37,12 @@ class PropertiesConfigTest {
             app.date=2026-05-06
             developer.name=Jane Doe
             developer.email=jane@example.com
+            developer.phone=+1112223344
             dao.type=csv
             data.dir=data
             data.clothing=clothing.csv
             data.footwear=footwear.csv
+            data.users=users.csv
             view.type=console
             """;
 
@@ -121,6 +123,29 @@ class PropertiesConfigTest {
     }
 
     @Test
+    void menuSessionSignsUpSearchesAndSignsInAgain() throws IOException {
+        Files.writeString(dir.resolve("app.properties"), SETTINGS.replace("view.type=console", "view.type=menu"));
+        String text = session(String.join("\n",
+                "2", "Ali Valiyev", "ali@mail.uz", "+998 90 123-45-67", "secret1", // sign up
+                "1",                                                              // profile
+                "2", "2", "2", "", "Nike", "", "", "42", "100-150",               // menu, footwear, search
+                "0", "0", "5",                                                    // back, back, sign out
+                "1", "ALI@mail.uz", "secret1",                                    // sign in again
+                "3", "0") + "\n");                                                // contact, exit
+        assertTrue(text.contains("Welcome, Ali Valiyev!"));
+        assertTrue(text.contains("Phone: +998901234567"), "profile");
+        assertTrue(text.contains("Air Max"));
+        assertTrue(text.contains("Found 1 product(s)"));
+        assertTrue(text.contains("Phone: +1112223344"), "contact");
+        assertFalse(text.contains("Error"), text);
+        assertTrue(text.contains("Goodbye!"));
+
+        String stored = Files.readString(dir.resolve("data").resolve("users.csv"));
+        assertTrue(stored.contains("ali@mail.uz"));
+        assertFalse(stored.contains("secret1"), "the password must not be stored");
+    }
+
+    @Test
     void missingDataFileIsReportedAndSessionContinues() throws IOException {
         Files.delete(dir.resolve("data").resolve("footwear.csv"));
         String text = session("list\nhelp\nexit\n");
@@ -136,8 +161,8 @@ class PropertiesConfigTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"app.name", "app.version", "app.date", "developer.name", "developer.email",
-            "dao.type", "data.dir", "data.clothing", "data.footwear", "view.type"})
+    @ValueSource(strings = {"app.name", "app.version", "app.date", "developer.name", "developer.email", "developer.phone",
+            "dao.type", "data.dir", "data.clothing", "data.footwear", "data.users", "view.type"})
     void missingSettingFails(String key) throws IOException {
         String withoutKey = SETTINGS.lines()
                 .filter(line -> !line.startsWith(key + "="))

@@ -4,14 +4,15 @@ import com.warehouse.controller.ControllerFactory;
 import com.warehouse.controller.ControllerImpl;
 import com.warehouse.dao.ClothingCsvSource;
 import com.warehouse.dao.CsvProductDao;
+import com.warehouse.dao.CsvUserDao;
 import com.warehouse.dao.DaoFactory;
 import com.warehouse.dao.FootwearCsvSource;
-import com.warehouse.dao.ProductDao;
-import com.warehouse.service.ProductService;
 import com.warehouse.service.ProductServiceImpl;
 import com.warehouse.service.ServiceFactory;
+import com.warehouse.service.UserServiceImpl;
 import com.warehouse.view.AppInfo;
 import com.warehouse.view.ConsoleView;
+import com.warehouse.view.MenuView;
 import com.warehouse.view.View;
 import com.warehouse.view.ViewFactory;
 
@@ -80,22 +81,22 @@ public class PropertiesConfig implements Config {
 
     private void initDao(Properties properties) {
         String type = required(properties, "dao.type");
-        ProductDao dao = switch (type) {
+        switch (type) {
             case "csv" -> {
                 Path dataDir = baseDir().resolve(required(properties, "data.dir"));
-                yield new CsvProductDao(dataDir, List.of(
+                DaoFactory.init(new CsvProductDao(dataDir, List.of(
                         new ClothingCsvSource(required(properties, "data.clothing")),
-                        new FootwearCsvSource(required(properties, "data.footwear"))));
+                        new FootwearCsvSource(required(properties, "data.footwear")))));
+                DaoFactory.initUserDao(new CsvUserDao(dataDir.resolve(required(properties, "data.users"))));
             }
             default -> throw new ConfigException("Unsupported dao.type '" + type + "'. Supported: csv");
-        };
-        DaoFactory.init(dao);
+        }
     }
 
     private void initService() {
-        // the service gets the DAO from the factory, it never creates one itself
-        ProductService service = new ProductServiceImpl(DaoFactory.getInstance());
-        ServiceFactory.init(service);
+        // the services get the DAOs from the factory, they never create one themselves
+        ServiceFactory.init(new ProductServiceImpl(DaoFactory.getInstance()));
+        ServiceFactory.initUserService(new UserServiceImpl(DaoFactory.getUserDao()));
     }
 
     private void initController() {
@@ -109,10 +110,12 @@ public class PropertiesConfig implements Config {
                 required(properties, "app.version"),
                 required(properties, "app.date"),
                 required(properties, "developer.name"),
-                required(properties, "developer.email"));
+                required(properties, "developer.email"),
+                required(properties, "developer.phone"));
         View view = switch (type) {
+            case "menu" -> new MenuView(input, output, info);
             case "console" -> new ConsoleView(input, output, info);
-            default -> throw new ConfigException("Unsupported view.type '" + type + "'. Supported: console");
+            default -> throw new ConfigException("Unsupported view.type '" + type + "'. Supported: menu, console");
         };
         ViewFactory.init(view);
     }

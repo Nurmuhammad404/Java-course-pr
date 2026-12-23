@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ConsoleViewTest {
 
     private static final AppInfo INFO = new AppInfo("Test Warehouse", "9.9", "2026-01-02",
-            "Jane Doe", "jane@example.com");
+            "Jane Doe", "jane@example.com", "+111");
 
     private final List<String> received = new ArrayList<>();
     private final ByteArrayOutputStream screen = new ByteArrayOutputStream();
